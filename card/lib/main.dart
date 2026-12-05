@@ -11,25 +11,29 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
+        backgroundColor: Colors.white,
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Container(
+              width: 250,
+              height: 200,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey, width: 1),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Image.asset('assets/img/tenis.png'),
+            ),
+            SizedBox(height: 20),
+            Row(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [Icon(Icons.sports_soccer, size: 200)],
-                ),
-                SizedBox(height: 40),
+                SizedBox(width: 90),
                 Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Lorem Ipsum \nDolor Sit',
                       style: TextStyle(
-                        fontSize: 40,
+                        fontSize: 24,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -39,26 +43,56 @@ class MyApp extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 50),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [Text('Value: 20', style: TextStyle(fontSize: 25))],
-                ),
               ],
             ),
-            SizedBox(height: 50),
+            SizedBox(height: 30),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: .center,
+              spacing: 30,
               children: [
-                FloatingActionButton.extended(
-                  onPressed: () {},
-                  label: const Text(
-                    'ADD TO CART',
-                    style: TextStyle(fontSize: 15),
-                  ),
+                Text('\$20', style: TextStyle(fontSize: 40)),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(
+                      children: List.generate(4, (index) {
+                        return Icon(
+                          Icons.star,
+                          color: const Color.fromARGB(255, 70, 70, 70),
+                          size: 25,
+                        );
+                      }),
+                    ),
+                    SizedBox(
+                      width: 130,
+                      child: Divider(thickness: 2, color: Colors.black),
+                    ),
+                    Text('Discount 50%', style: TextStyle(fontSize: 15)),
+                  ],
                 ),
               ],
             ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                fixedSize: Size(230, 50),
+              ),
+
+              onPressed: () {},
+              child: Text('ADD TO CART'),
+            ),
+            // ElevatedButton.icon(
+            //   icon: Icon(Icons.shop),
+            //   onPressed: () {},
+            //   label: Text('ADD TO CART'),
+            // ),
+            // OutlinedButton(onPressed: () {}, child: Text('ADD TO CART')),
           ],
         ),
       ),
